@@ -128,12 +128,12 @@ item.railcraft.armor.steel.legs.name=Steel Leggings
 item.railcraft.armor.steel.plate.name=Steel Chestplate
 
 item.railcraft.backpack.apothecary.t1.name=Apothecary's Backpack
-item.railcraft.backpack.apothecary.t2.name=Woven Apothecary's Backpack
+item.railcraft.backpack.apothecary.t2.name=Apothecary's Woven Backpack
 item.railcraft.backpack.iceman.t1.name=Iceman's Backpack
-item.railcraft.backpack.iceman.t2.name=Woven Iceman's Backpack
+item.railcraft.backpack.iceman.t2.name=Iceman's Woven Backpack
 item.railcraft.backpack.tip=Designed by Railcraft, Inc.
 item.railcraft.backpack.trackman.t1.name=Trackman's Backpack
-item.railcraft.backpack.trackman.t2.name=Woven Trackman's Backpack
+item.railcraft.backpack.trackman.t2.name=Trackman's Woven Backpack
 
 item.railcraft.borehead.diamond.name=Diamond Bore Head
 item.railcraft.borehead.iron.name=Iron Bore Head
@@ -759,7 +759,7 @@ tile.railcraft.machine.alpha.anchor.world.name=World Anchor
 tile.railcraft.machine.alpha.blast.furnace.name=Advanced Coke Oven Brick
 tile.railcraft.machine.alpha.blast.furnace.tip=Multi-Block: 3x4x3 (Hollow)
 tile.railcraft.machine.alpha.coke.oven.name=Coke Oven Brick
-tile.railcraft.machine.alpha.coke.oven.tip=Multi-Block: 3x3x3 (Hollow)
+tile.railcraft.machine.alpha.coke.oven.tip=§cDEPRECATED - Will be removed in next major update§r\nMulti-Block: 3x3x3 (Hollow)
 tile.railcraft.machine.alpha.feed.station.name=Feed Station
 tile.railcraft.machine.alpha.rock.crusher.name=Rock Crusher
 tile.railcraft.machine.alpha.rock.crusher.tip=Multi-Block: 3x2x2
@@ -804,7 +804,7 @@ tile.railcraft.machine.beta.tank.iron.wall.tip=Multi-Block: Variable Size, Hollo
 tile.railcraft.machine.beta.tank.steel.gauge.name=Steel Tank Gauge
 tile.railcraft.machine.beta.tank.steel.gauge.tip=Multi-Block: Variable Size, Hollow\n Heights: 4, 5, 6, 7, 8\n Diameters: 3, 5, 7, 9\n Has 32 buckets capacity per block
 tile.railcraft.machine.beta.tank.steel.valve.name=Steel Tank Valve
-tile.railcraft.machine.beta.tank.steel.valve.tip=Multi-Block: Must be in bottom\n two layers to output liquid.\n Has 32 buckets capacity per block
+tile.railcraft.machine.beta.tank.steel.valve.tip=Multi-Block: Must be in bottom\n two layers to output liquid.\n Has 32 buckets capacity per block \nAuto-Output from bottom side \nAuto-Output rate is 1000L/t
 tile.railcraft.machine.beta.tank.steel.wall.name=Steel Tank Wall
 tile.railcraft.machine.beta.tank.steel.wall.tip=Multi-Block: Variable Size, Hollow\n Heights: 4, 5, 6, 7, 8\n Diameters: 3, 5, 7, 9\n Has 32 buckets capacity per block
 
