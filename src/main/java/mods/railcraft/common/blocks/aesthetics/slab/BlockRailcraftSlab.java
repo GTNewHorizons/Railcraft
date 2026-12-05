@@ -89,7 +89,9 @@ public class BlockRailcraftSlab extends BlockContainer implements IBlockSoundPro
 
     private final int renderId;
     public static int currentRenderPass;
-    public static EnumBlockMaterial textureSlab = null;
+
+    /** The material of the slab currently being drawn on this thread. */
+    public static final ThreadLocal<EnumBlockMaterial> TEXTURE_SLAB = new ThreadLocal<>();
 
     protected BlockRailcraftSlab(int renderId) {
         super(Material.rock);
@@ -205,6 +207,7 @@ public class BlockRailcraftSlab extends BlockContainer implements IBlockSoundPro
 
     @Override
     public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side) {
+        EnumBlockMaterial textureSlab = TEXTURE_SLAB.get();
         if (textureSlab != null) return textureSlab.getIcon(side);
         TileEntity tile = world.getTileEntity(x, y, z);
         if (tile instanceof TileSlab) return ((TileSlab) tile).getTexture(side);

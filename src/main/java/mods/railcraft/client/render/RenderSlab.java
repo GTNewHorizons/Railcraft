@@ -33,32 +33,38 @@ public class RenderSlab extends BlockRenderer {
         TileEntity tile = world.getTileEntity(x, y, z);
         if (tile instanceof TileSlab) {
             TileSlab slab = (TileSlab) tile;
-            if (slab.getTopSlab() != null && slab.getTopSlab() == slab.getBottomSlab()) {
-                if (canRenderInPass(renderBlocks, slab.getTopSlab())) {
-                    BlockRailcraftSlab.textureSlab = slab.getTopSlab();
-                    renderBlocks.setRenderBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-                    renderBlocks.renderStandardBlock(block, x, y, z);
-                    BlockRailcraftSlab.textureSlab = null;
+            EnumBlockMaterial top = slab.getTopSlab();
+            EnumBlockMaterial bottom = slab.getBottomSlab();
+            if (top != null && top == bottom) {
+                if (canRenderInPass(renderBlocks, top)) {
+                    renderSlab(renderBlocks, block, x, y, z, top, 0.0F, 1.0F);
                     rendered = true;
                 }
             } else {
-                if (slab.getTopSlab() != null) if (canRenderInPass(renderBlocks, slab.getTopSlab())) {
-                    BlockRailcraftSlab.textureSlab = slab.getTopSlab();
-                    renderBlocks.setRenderBounds(0.0F, 0.5F, 0.0F, 1.0F, 1.0F, 1.0F);
-                    renderBlocks.renderStandardBlock(block, x, y, z);
-                    BlockRailcraftSlab.textureSlab = null;
+                if (top != null && canRenderInPass(renderBlocks, top)) {
+                    renderSlab(renderBlocks, block, x, y, z, top, 0.5F, 1.0F);
                     rendered = true;
                 }
-                if (slab.getBottomSlab() != null) if (canRenderInPass(renderBlocks, slab.getBottomSlab())) {
-                    BlockRailcraftSlab.textureSlab = slab.getBottomSlab();
-                    renderBlocks.setRenderBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.5F, 1.0F);
-                    renderBlocks.renderStandardBlock(block, x, y, z);
-                    BlockRailcraftSlab.textureSlab = null;
+                if (bottom != null && canRenderInPass(renderBlocks, bottom)) {
+                    renderSlab(renderBlocks, block, x, y, z, bottom, 0.0F, 0.5F);
                     rendered = true;
                 }
             }
         }
         return rendered;
+    }
+
+    private void renderSlab(RenderBlocks renderer, Block block, int x, int y, int z, EnumBlockMaterial material,
+            float minY, float maxY) {
+        EnumBlockMaterial previous = BlockRailcraftSlab.TEXTURE_SLAB.get();
+        BlockRailcraftSlab.TEXTURE_SLAB.set(material);
+        try {
+            renderer.setRenderBounds(0.0F, minY, 0.0F, 1.0F, maxY, 1.0F);
+            renderer.renderStandardBlock(block, x, y, z);
+        } finally {
+            if (previous == null) BlockRailcraftSlab.TEXTURE_SLAB.remove();
+            else BlockRailcraftSlab.TEXTURE_SLAB.set(previous);
+        }
     }
 
     private boolean canRenderInPass(RenderBlocks renderer, EnumBlockMaterial slab) {
