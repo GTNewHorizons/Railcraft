@@ -13,6 +13,7 @@ import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -98,18 +99,15 @@ public enum RailcraftFluids {
     }
 
     private void initFluid() {
-        if (railcraftFluid == null && RailcraftConfig.isFluidEnabled(standardFluid.getTag())) {
-            railcraftFluid = new Fluid(standardFluid.getTag()).setDensity(density).setViscosity(viscosity)
-                    .setGaseous(density < 0);
-            // if (!FluidRegistry.isFluidRegistered(standardFluid.getTag()))
-            FluidRegistry.registerFluid(railcraftFluid);
-            // else {
-            // Game.log(Level.WARN, "Pre-existing {0} fluid detected, deferring, "
-            // + "this may cause issues if the server/client have different mod load orders, "
-            // + "recommended that you disable all but one instance of the fluid via your
-            // configs.", standardFluid.getTag());
-            // }
+        if (railcraftFluid != null || !RailcraftConfig.isFluidEnabled(standardFluid.getTag())) return;
+        if (Loader.isModLoaded("gregtech_nh") && Loader.isModLoaded("materiallib")) {
+            if (standardFluid.get() == null) throw new IllegalStateException(
+                    "Expected GregTech to register fluid '" + standardFluid.getTag() + "' before Railcraft");
+            return;
         }
+        railcraftFluid = new Fluid(standardFluid.getTag()).setDensity(density).setViscosity(viscosity)
+                .setGaseous(density < 0);
+        FluidRegistry.registerFluid(railcraftFluid);
     }
 
     void defineContainers() {}
@@ -121,7 +119,7 @@ public enum RailcraftFluids {
             railcraftBlock = makeBlock();
             railcraftBlock.setBlockName("railcraft." + tag);
             RailcraftRegistry.register(railcraftBlock);
-            railcraftFluid.setBlock(railcraftBlock);
+            if (railcraftFluid != null) railcraftFluid.setBlock(railcraftBlock);
         }
     }
 
