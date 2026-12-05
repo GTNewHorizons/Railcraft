@@ -26,7 +26,7 @@ public class ItemBrick extends ItemBlock {
 
     @Override
     public IIcon getIconFromDamage(int meta) {
-        return EnumBrick.INFERNAL.getBlock().getIcon(0, meta);
+        return field_150939_a.getIcon(0, meta);
     }
 
     @Override
