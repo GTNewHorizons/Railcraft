@@ -5,6 +5,8 @@
  */
 package mods.railcraft.common.util.misc;
 
+import java.util.ArrayList;
+
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.ItemStack;
@@ -57,15 +59,24 @@ public class RailcraftDamageSource extends DamageSource {
 
         @SubscribeEvent
         public void modifyDrops(LivingDropsEvent event) {
-            if (event.source == STEAM) for (EntityItem entityItem : event.drops) {
-                ItemStack drop = entityItem.getEntityItem();
-                ItemStack cooked = FurnaceRecipes.smelting().getSmeltingResult(drop);
-                if (cooked != null && MiscTools.RANDOM.nextDouble() < 0.5) {
-                    cooked = cooked.copy();
-                    cooked.stackSize = drop.stackSize;
-                    entityItem.setEntityItemStack(cooked);
+            if (event.source == STEAM) {
+                cookDrops(event.drops);
+            }
+        }
+
+        private static void cookDrops(ArrayList<EntityItem> drops) {
+            for (EntityItem entityItem : drops) {
+                if (MiscTools.RANDOM.nextDouble() < 0.5) {
+                    ItemStack drop = entityItem.getEntityItem();
+                    ItemStack cooked = FurnaceRecipes.smelting().getSmeltingResult(drop);
+                    if (cooked != null) {
+                        cooked = cooked.copy();
+                        cooked.stackSize = drop.stackSize;
+                        entityItem.setEntityItemStack(cooked);
+                    }
                 }
             }
         }
+
     }
 }
