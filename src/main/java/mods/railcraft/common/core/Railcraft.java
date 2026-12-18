@@ -69,6 +69,7 @@ import mods.railcraft.common.util.network.PacketHandler;
                 + "after:BuildCraftAPI|transport[1.0,);"
                 + "after:Forestry[3,);"
                 + "after:Thaumcraft;"
+                + "after:materiallib;"
                 + "after:IC2@[2.2,)")
 public final class Railcraft {
 
