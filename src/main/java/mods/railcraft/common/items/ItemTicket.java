@@ -34,7 +34,7 @@ import mods.railcraft.common.util.network.IEditableItem;
  */
 public class ItemTicket extends ItemRailcraft {
 
-    private static final ImmutableSet<String> editableKeys = ImmutableSet.of("dest", "owner", "ownerId");
+    private static final ImmutableSet<String> editableKeys = ImmutableSet.of("dest");
     public static final IStackFilter FILTER = new IStackFilter() {
 
         @Override

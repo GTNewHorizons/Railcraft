@@ -24,7 +24,6 @@ import org.lwjgl.opengl.GL11;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mods.railcraft.client.gui.buttons.GuiBetterButton;
-import mods.railcraft.common.core.Railcraft;
 import mods.railcraft.common.core.RailcraftConstants;
 import mods.railcraft.common.items.ItemTicket;
 import mods.railcraft.common.plugins.forge.LocalizationPlugin;
@@ -124,9 +123,6 @@ public class GuiTicket extends GuiScreen {
         if (modified) {
             NBTTagCompound nbt = InvTools.getItemData(ticket);
             nbt.setString("dest", dest);
-            if (!nbt.hasKey("owner")) {
-                nbt.setString("owner", Railcraft.proxy.getPlayerUsername(player));
-            }
             PacketCurrentItemNBT pkt = new PacketCurrentItemNBT(player, ticket);
             PacketDispatcher.sendToServer(pkt);
         }
