@@ -15,6 +15,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayerFactory;
 
+import org.apache.commons.lang3.StringUtils;
+
 import com.mojang.authlib.GameProfile;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -45,7 +47,15 @@ public class PlayerPlugin {
         String ownerName = "[Unknown]";
         if (nbt.hasKey("owner")) ownerName = nbt.getString("owner");
         UUID ownerUUID = null;
-        if (nbt.hasKey("ownerId")) ownerUUID = UUID.fromString(nbt.getString("ownerId"));
+        if (nbt.hasKey("ownerId")) {
+            try {
+                ownerUUID = UUID.fromString(nbt.getString("ownerId"));
+            } catch (IllegalArgumentException ignored) {
+                // fall back to an unknown owner
+            }
+        }
+        // always provide an id or a name
+        if (ownerUUID == null && StringUtils.isBlank(ownerName)) ownerName = "[Unknown]";
         return new GameProfile(ownerUUID, ownerName);
     }
 
