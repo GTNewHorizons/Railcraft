@@ -23,6 +23,11 @@ public interface IEditableItem {
     boolean canPlayerEdit(EntityPlayer player, ItemStack stack);
 
     /**
+     * Called on the server after a validated edit has been applied to the stack.
+     */
+    default void onEdited(EntityPlayer player, ItemStack stack) {}
+
+    /**
      * @return true if edit only exists if editableKeys, false otherwise
      */
     static boolean checkValidModification(NBTTagCompound oldTag, NBTTagCompound newTag, Set<String> editableKeys) {

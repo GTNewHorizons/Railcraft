@@ -61,6 +61,7 @@ public class PacketCurrentItemNBT extends RailcraftPacket {
             }
 
             currentItem.setTagCompound(stack.getTagCompound());
+            eItem.onEdited(player, currentItem);
         } catch (Exception exception) {
             Game.logThrowable("Error reading Item NBT packet", exception);
         }

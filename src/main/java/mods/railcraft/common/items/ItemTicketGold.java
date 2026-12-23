@@ -12,6 +12,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 
 import com.mojang.authlib.GameProfile;
@@ -99,5 +100,11 @@ public class ItemTicketGold extends ItemTicket implements IEditableItem {
             canEdit |= owner.getId() == null || owner.equals(player.getCommandSenderName());
         }
         return canEdit;
+    }
+
+    @Override
+    public void onEdited(EntityPlayer player, ItemStack stack) {
+        NBTTagCompound nbt = stack.getTagCompound();
+        if (!nbt.hasKey("owner")) nbt.setString("owner", player.getGameProfile().getName());
     }
 }
