@@ -175,11 +175,10 @@ public class EntityCartTank extends EntityCartFiltered
         if (Loader.isModLoaded("irontankminecarts")) {
             ItemStack stack = player.getCurrentEquippedItem();
             if (stack != null && stack.getItem() instanceof ItemTankChanger changer) {
-                if (changer.type.canUpgrade(tankType())) {
-                    tryUpgrade(changer);
-                    if (!player.capabilities.isCreativeMode && --stack.stackSize <= 0) {
-                        player.setCurrentItemOrArmor(0, null);
-                    }
+                if (changer.type.canUpgrade(tankType()) && tryUpgrade(changer)
+                        && !player.capabilities.isCreativeMode
+                        && --stack.stackSize <= 0) {
+                    player.setCurrentItemOrArmor(0, null);
                 }
                 return true;
             }
@@ -192,21 +191,26 @@ public class EntityCartTank extends EntityCartFiltered
     }
 
     @Optional.Method(modid = "irontankminecarts")
-    private void tryUpgrade(ItemTankChanger changer) {
-        if (Game.isHost(worldObj)) {
-            TankType newType = changer.type.target;
-            NBTTagCompound nbt = new NBTTagCompound();
-            writeToNBT(nbt);
-            setDead();
-            try {
-                EntityMinecartTankAbstract minecart = EntityMinecartTankAbstract.map.get(newType)
-                        .getConstructor(World.class).newInstance(worldObj);
-                minecart.readFromNBT(nbt);
-                worldObj.spawnEntityInWorld(minecart);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+    private boolean tryUpgrade(ItemTankChanger changer) {
+        if (Game.isNotHost(worldObj)) return false;
+        TankType newType = changer.type.target;
+        NBTTagCompound nbt = new NBTTagCompound();
+        writeToNBT(nbt);
+        try {
+            EntityMinecartTankAbstract minecart = EntityMinecartTankAbstract.map.get(newType)
+                    .getConstructor(World.class).newInstance(worldObj);
+            minecart.readFromNBT(nbt);
+            if (!worldObj.spawnEntityInWorld(minecart)) return false;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
         }
+        // The upgraded cart holds the contents from here on
+        for (int slot = 0; slot < getSizeInventory(); slot++) {
+            setInventorySlotContents(slot, null);
+        }
+        setDead();
+        return true;
     }
 
     @Override
