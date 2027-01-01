@@ -194,24 +194,24 @@ public abstract class TileBoilerFirebox extends TileBoiler implements IInventory
         boiler.setBurning(data.readBoolean());
     }
 
+    private IInventory getActiveInventory() {
+        TileBoilerFirebox mBlock = (TileBoilerFirebox) getMasterBlock();
+        return mBlock != null ? mBlock.inventory : inventory;
+    }
+
     @Override
     public ItemStack decrStackSize(int i, int j) {
-        TileBoilerFirebox mBlock = (TileBoilerFirebox) getMasterBlock();
-        if (mBlock != null) return mBlock.inventory.decrStackSize(i, j);
-        return null;
+        return getActiveInventory().decrStackSize(i, j);
     }
 
     @Override
     public ItemStack getStackInSlot(int i) {
-        TileBoilerFirebox mBlock = (TileBoilerFirebox) getMasterBlock();
-        if (mBlock != null) return mBlock.inventory.getStackInSlot(i);
-        else return inventory.getStackInSlot(i);
+        return getActiveInventory().getStackInSlot(i);
     }
 
     @Override
     public void setInventorySlotContents(int i, ItemStack itemstack) {
-        TileBoilerFirebox mBlock = (TileBoilerFirebox) getMasterBlock();
-        if (mBlock != null) mBlock.inventory.setInventorySlotContents(i, itemstack);
+        getActiveInventory().setInventorySlotContents(i, itemstack);
     }
 
     @Override
