@@ -28,13 +28,17 @@ public class CraftingHandler {
         IInventory craftMatrix = event.craftMatrix;
         int count = 0;
         ItemStack cartItem = null;
+        int cartSlot = -1;
         for (int i = 0; i < craftMatrix.getSizeInventory(); i++) {
             ItemStack stack = craftMatrix.getStackInSlot(i);
             if (stack != null) {
                 count++;
                 if (stack.getItem() == ItemFirestoneCracked.item) craftMatrix.setInventorySlotContents(i, null);
                 ICartType cartType = EnumCart.getCartType(stack);
-                if (cartType != null && cartType != EnumCart.BASIC) cartItem = stack;
+                if (cartType != null && cartType != EnumCart.BASIC) {
+                    cartItem = stack;
+                    cartSlot = i;
+                }
             }
         }
         if (cartItem != null) {
@@ -42,6 +46,7 @@ public class CraftingHandler {
             if (type != null && EnumCart.getCartType(result) == EnumCart.getCartType(cartItem)) {
                 ItemStack filterItem = EntityCartFiltered.getFilterFromCartItem(result);
                 if (filterItem != null) for (IInvSlot slot : InventoryIterator.getIterable(craftMatrix).notNull()) {
+                    if (slot.getIndex() == cartSlot) continue;
                     ItemStack stack = slot.getStackInSlot();
                     if (InvTools.isItemEqual(stack, filterItem)) {
                         if (cartItem.stackSize == 1) {
